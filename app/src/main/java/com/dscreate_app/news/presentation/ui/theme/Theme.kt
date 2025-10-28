@@ -1,6 +1,5 @@
-package com.dscreate_app.news.ui.theme
+package com.dscreate_app.news.presentation.ui.theme
 
-import android.app.Activity
 import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
