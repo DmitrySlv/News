@@ -3,6 +3,7 @@ package com.dscreate_app.news.data.local
 import androidx.room.Entity
 import androidx.room.ForeignKey
 import androidx.room.ForeignKey.Companion.CASCADE
+import androidx.room.Index
 
 @Entity(
     tableName = "articles",
@@ -14,7 +15,8 @@ import androidx.room.ForeignKey.Companion.CASCADE
             childColumns = ["topic"],
             onDelete = CASCADE
         )
-    ]
+    ],
+    indices = [Index(value = ["topic"])] //Для ускорения процесса поиска поля по статьям и удаления его из БД
 )
 data class ArticleDbModel(
     val title: String,
