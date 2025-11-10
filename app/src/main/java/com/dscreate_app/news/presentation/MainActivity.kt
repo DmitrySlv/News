@@ -7,6 +7,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.lifecycle.lifecycleScope
 import com.dscreate_app.news.data.repository.NewsRepositoryImpl
 import com.dscreate_app.news.domain.repository.INewsRepository
+import com.dscreate_app.news.presentation.screens.subscriptions.SubscriptionsScreen
 import com.dscreate_app.news.presentation.ui.theme.NewsTheme
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
@@ -21,12 +22,11 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-        lifecycleScope.launch {
-            repository.addSubscription("Kotlin")
-            repository.updateArticlesForTopic("Kotlin")
-        }
         setContent {
             NewsTheme {
+                SubscriptionsScreen(
+                    onNavigateToSettings = {}
+                )
             }
         }
     }
