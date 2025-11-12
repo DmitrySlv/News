@@ -2,6 +2,7 @@
 
 package com.dscreate_app.news.presentation.screens.subscriptions
 
+import android.content.Intent
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -42,12 +43,14 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.core.net.toUri
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import coil3.compose.AsyncImage
 import com.dscreate_app.news.R
@@ -356,9 +359,14 @@ private fun ArticleCard(
                 .padding(horizontal = 16.dp),
             horizontalArrangement = Arrangement.spacedBy(8.dp) //расположение элементов равномерно между друг другом
         ) {
+            val context = LocalContext.current
+
            Button(
                modifier = modifier.weight(1f), //Чтобы обе кнопки занимали одинаковую ширину
-               onClick = {}
+               onClick = {
+                   val i = Intent(Intent.ACTION_VIEW, article.url.toUri())
+                   context.startActivity(i)
+               }
            ) {
                Icon(
                    imageVector = CustomIcons.OpenInNew,//Кастомная иконка
@@ -369,7 +377,13 @@ private fun ArticleCard(
            }
             Button(
                 modifier = modifier.weight(1f), //Чтобы обе кнопки занимали одинаковую ширину
-                onClick = {}
+                onClick = {
+                    val intent = Intent(Intent.ACTION_SEND).apply {
+                        type = "text/plain"
+                        putExtra(Intent.EXTRA_TEXT, "${article.title}\n\n${article.url}")
+                    }
+                    context.startActivity(intent)
+                }
             ) {
                 Icon(
                     imageVector = Icons.Default.Share,

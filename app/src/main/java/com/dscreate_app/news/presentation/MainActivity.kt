@@ -1,9 +1,11 @@
 package com.dscreate_app.news.presentation
 
+import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.core.net.toUri
 import androidx.lifecycle.lifecycleScope
 import com.dscreate_app.news.data.repository.NewsRepositoryImpl
 import com.dscreate_app.news.domain.repository.INewsRepository
@@ -25,7 +27,8 @@ class MainActivity : ComponentActivity() {
         setContent {
             NewsTheme {
                 SubscriptionsScreen(
-                    onNavigateToSettings = {}
+                    onNavigateToSettings = {
+                    }
                 )
             }
         }
