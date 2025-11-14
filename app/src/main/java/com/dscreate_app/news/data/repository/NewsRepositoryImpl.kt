@@ -1,6 +1,10 @@
 package com.dscreate_app.news.data.repository
 
 import android.util.Log
+import androidx.work.ExistingPeriodicWorkPolicy
+import androidx.work.PeriodicWorkRequestBuilder
+import androidx.work.WorkManager
+import com.dscreate_app.news.data.background.RefreshDataWorker
 import com.dscreate_app.news.data.local.ArticleDbModel
 import com.dscreate_app.news.data.local.NewsDao
 import com.dscreate_app.news.data.local.SubscriptionDbModel
@@ -15,11 +19,13 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
+import java.util.concurrent.TimeUnit
 import javax.inject.Inject
 
 class NewsRepositoryImpl @Inject constructor(
     private val newsDao: NewsDao,
-    private val newsApiService: NewsApiService
+    private val newsApiService: NewsApiService,
+    private val workManager: WorkManager
 ) : INewsRepository {
 
     override fun getAllSubscriptions(): Flow<List<String>> {
@@ -72,5 +78,18 @@ class NewsRepositoryImpl @Inject constructor(
             Log.e("NewsRepositoryImpl", e.stackTraceToString())
             listOf()
         }
+    }
+
+    private fun startBackgroundRefresh() {
+        val request = PeriodicWorkRequestBuilder<RefreshDataWorker>(
+            repeatInterval = 15L,
+            repeatIntervalTimeUnit = TimeUnit.MINUTES
+        ).build()
+
+        workManager.enqueueUniquePeriodicWork(
+            uniqueWorkName = "RefreshData",
+            existingPeriodicWorkPolicy = ExistingPeriodicWorkPolicy.CANCEL_AND_REENQUEUE,
+            request = request
+        )
     }
 }

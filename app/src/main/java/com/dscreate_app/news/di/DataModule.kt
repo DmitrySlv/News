@@ -2,6 +2,7 @@ package com.dscreate_app.news.di
 
 import android.content.Context
 import androidx.room.Room
+import androidx.work.WorkManager
 import com.dscreate_app.news.data.local.NewsDao
 import com.dscreate_app.news.data.local.NewsDatabase
 import com.dscreate_app.news.data.remote.NewsApiService
@@ -85,6 +86,14 @@ interface DataModule {
             retrofit: Retrofit
         ): NewsApiService {
             return retrofit.create()
+        }
+
+        @Provides
+        @Singleton
+        fun provideWorkManager(
+           @ApplicationContext context: Context
+        ): WorkManager {
+            return WorkManager.getInstance(context)
         }
     }
 }
