@@ -28,6 +28,10 @@ class NewsRepositoryImpl @Inject constructor(
     private val workManager: WorkManager
 ) : INewsRepository {
 
+    init {
+        startBackgroundRefresh()
+    }
+
     override fun getAllSubscriptions(): Flow<List<String>> {
         return newsDao.getAllSubscriptions().map { dbModel ->
             dbModel.map { it.topic }
