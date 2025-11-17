@@ -3,9 +3,9 @@ package com.dscreate_app.news.data.mapper
 import com.dscreate_app.news.data.local.ArticleDbModel
 import com.dscreate_app.news.data.remote.NewsResponseDto
 import com.dscreate_app.news.domain.entity.Article
+import com.dscreate_app.news.domain.entity.Interval
 import java.text.SimpleDateFormat
 import java.util.Locale
-
 
 fun NewsResponseDto.toDbModels(topic: String): List<ArticleDbModel> {
     return articles.map {
@@ -37,4 +37,8 @@ fun List<ArticleDbModel>.toEntities(): List<Article> {
             url = it.url
         )
     }.distinct()
+}
+
+fun Int.toInterval(): Interval {
+    return Interval.entries.first { it.minutes == this } //.entries - получение всех коллекций у enum класса.
 }

@@ -7,7 +7,9 @@ import com.dscreate_app.news.data.local.NewsDao
 import com.dscreate_app.news.data.local.NewsDatabase
 import com.dscreate_app.news.data.remote.NewsApiService
 import com.dscreate_app.news.data.repository.NewsRepositoryImpl
+import com.dscreate_app.news.data.repository.SettingsRepositoryImpl
 import com.dscreate_app.news.domain.repository.INewsRepository
+import com.dscreate_app.news.domain.repository.ISettingsRepository
 import dagger.Binds
 import dagger.Module
 import dagger.Provides
@@ -29,6 +31,10 @@ interface DataModule {
     @Binds
     @Singleton
     fun bindNewsRepository(impl: NewsRepositoryImpl): INewsRepository
+
+    @Binds
+    @Singleton
+    fun bindSettingsRepository(impl: SettingsRepositoryImpl): ISettingsRepository
 
     companion object {
 
