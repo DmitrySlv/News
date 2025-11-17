@@ -4,7 +4,7 @@ import com.dscreate_app.news.domain.repository.INewsRepository
 import javax.inject.Inject
 
 class GetAllSubscriptionsUseCase @Inject constructor(
-   private val repository: INewsRepository
+   private val newsRepository: INewsRepository
 ) {
-    operator fun invoke() = repository.getAllSubscriptions()
+    operator fun invoke() = newsRepository.getAllSubscriptions()
 }
