@@ -35,18 +35,7 @@ class NewsRepositoryImpl @Inject constructor(
     private val newsDao: NewsDao,
     private val newsApiService: NewsApiService,
     private val workManager: WorkManager,
-    private val settingsRepository: SettingsRepositoryImpl //временное решение,т.к нельзя использовать зависимость от репозиториев - т.к каждый репозиторий должен быть самостоят ед.
 ) : INewsRepository {
-
-    private val scope = CoroutineScope(Dispatchers.IO)
-
-    init {
-        settingsRepository.getSettings()
-            .map { it.toRefreshConfig() }
-            .distinctUntilChanged()
-            .onEach { startBackgroundRefresh(it) }
-            .launchIn(scope)
-    }
 
     override fun getAllSubscriptions(): Flow<List<String>> {
         return newsDao.getAllSubscriptions().map { dbModel ->
@@ -100,7 +89,7 @@ class NewsRepositoryImpl @Inject constructor(
         }
     }
 
-    private fun startBackgroundRefresh(refreshConfig: RefreshConfig) {
+    override fun startBackgroundRefresh(refreshConfig: RefreshConfig) {
         val constraints = Constraints.Builder()
             .setRequiredNetworkType(
                 if (refreshConfig.wifiOnly) {
