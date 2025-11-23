@@ -4,6 +4,7 @@ import com.dscreate_app.news.data.local.ArticleDbModel
 import com.dscreate_app.news.data.remote.NewsResponseDto
 import com.dscreate_app.news.domain.entity.Article
 import com.dscreate_app.news.domain.entity.Interval
+import com.dscreate_app.news.domain.entity.Language
 import java.text.SimpleDateFormat
 import java.util.Locale
 
@@ -18,6 +19,15 @@ fun NewsResponseDto.toDbModels(topic: String): List<ArticleDbModel> {
             sourceName = it.source.name,
             url = it.url
         )
+    }
+}
+
+fun Language.toQueryParam(): String {
+    return when(this) {
+        Language.ENGLISH -> "en"
+        Language.RUSSIAN -> "ru"
+        Language.FRENCH -> "fr"
+        Language.GERMAN -> "de"
     }
 }
 

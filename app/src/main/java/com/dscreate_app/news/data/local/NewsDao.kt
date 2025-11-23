@@ -26,7 +26,7 @@ interface NewsDao {
     fun getAllArticlesByTopics(topics: List<String>): Flow<List<ArticleDbModel>>
 
     @Insert(onConflict = OnConflictStrategy.IGNORE)
-    suspend fun addArticles(articles: List<ArticleDbModel>)
+    suspend fun addArticles(articles: List<ArticleDbModel>): List<Long> //для 1 элемента с успешной вставкой Long - вернет id. Для нескольких элементов List<Long> - вернет список id. Если элементы не были вставлены вернётя -1
 
     @Query("DELETE FROM articles WHERE topic IN (:topics)")
     suspend fun deleteArticlesByTopics(topics: List<String>)

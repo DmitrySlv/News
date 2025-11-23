@@ -12,9 +12,11 @@ import com.dscreate_app.news.data.local.NewsDao
 import com.dscreate_app.news.data.local.SubscriptionDbModel
 import com.dscreate_app.news.data.mapper.toDbModels
 import com.dscreate_app.news.data.mapper.toEntities
+import com.dscreate_app.news.data.mapper.toQueryParam
 import com.dscreate_app.news.data.mapper.toRefreshConfig
 import com.dscreate_app.news.data.remote.NewsApiService
 import com.dscreate_app.news.domain.entity.Article
+import com.dscreate_app.news.domain.entity.Language
 import com.dscreate_app.news.domain.entity.RefreshConfig
 import com.dscreate_app.news.domain.repository.INewsRepository
 import kotlinx.coroutines.CancellationException
@@ -47,24 +49,31 @@ class NewsRepositoryImpl @Inject constructor(
         newsDao.addSubscription(SubscriptionDbModel(topic))
     }
 
-    override suspend fun updateArticlesForTopic(topic: String) {
-        val articles = loadArticles(topic)
-        newsDao.addArticles(articles)
+    override suspend fun updateArticlesForTopic(topic: String, language: Language): Boolean {
+        val articles = loadArticles(topic, language)
+        val ids = newsDao.addArticles(articles)
+        return ids.any { it != -1L }
     }
 
     override suspend fun removeRemoveSubscription(topic: String) {
         newsDao.deleteSubscription(SubscriptionDbModel(topic))
     }
 
-    override suspend fun updateArticlesForAllSubscriptions() {
+    override suspend fun updateArticlesForAllSubscriptions(language: Language): List<String> {
+        val updatedTopics = mutableListOf<String>()
+
         val subscriptions = newsDao.getAllSubscriptions().first()
         coroutineScope {
             subscriptions.forEach { subscription ->
                 launch {
-                    updateArticlesForTopic(subscription.topic)
+                  val update =  updateArticlesForTopic(subscription.topic, language)
+                    if (update) {
+                        updatedTopics.add(subscription.topic)
+                    }
                 }
             }
         }
+        return updatedTopics
     }
 
     override fun getArticlesByTopics(topics: List<String>): Flow<List<Article>> {
@@ -77,9 +86,9 @@ class NewsRepositoryImpl @Inject constructor(
         newsDao.deleteArticlesByTopics(topics)
     }
 
-    private suspend fun loadArticles(topic: String): List<ArticleDbModel> {
+    private suspend fun loadArticles(topic: String, language: Language): List<ArticleDbModel> {
         return try {
-            newsApiService.loadArticles(topic).toDbModels(topic)
+            newsApiService.loadArticles(topic, language.toQueryParam()).toDbModels(topic)
         } catch (e: Exception) {
             if (e is CancellationException) {
                 throw e
