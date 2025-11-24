@@ -8,6 +8,7 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import com.dscreate_app.news.domain.repository.INewsRepository
+import com.dscreate_app.news.presentation.screens.settings.SettingsScreen
 import com.dscreate_app.news.presentation.screens.subscriptions.SubscriptionsScreen
 import com.dscreate_app.news.presentation.ui.theme.NewsTheme
 import dagger.hilt.android.AndroidEntryPoint
@@ -24,17 +25,8 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             NewsTheme {
-                val permissionLauncher = rememberLauncherForActivityResult(
-                    contract = ActivityResultContracts.RequestPermission(),
-                    onResult = {}
-                )
-
-                SubscriptionsScreen(
-                    onNavigateToSettings = {
-                        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-                            permissionLauncher.launch(android.Manifest.permission.POST_NOTIFICATIONS)
-                        }
-                    }
+                SettingsScreen(
+                    onBackClick = {}
                 )
             }
         }

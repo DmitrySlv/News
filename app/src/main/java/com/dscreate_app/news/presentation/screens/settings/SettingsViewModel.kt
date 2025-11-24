@@ -68,13 +68,13 @@ class SettingsViewModel @Inject constructor(
 
 sealed interface SettingsCommand {
 
-    data class SelectLanguage(val language: Language): SettingsState
+    data class SelectLanguage(val language: Language): SettingsCommand
 
-    data class SelectInterval(val interval: Interval): SettingsState
+    data class SelectInterval(val interval: Interval): SettingsCommand
 
-    data class SelectNotificationsEnabled(val enabled: Boolean): SettingsState
+    data class SelectNotificationsEnabled(val enabled: Boolean): SettingsCommand
 
-    data class SelectWifiOnly(val wifiOnly: Boolean): SettingsState
+    data class SelectWifiOnly(val wifiOnly: Boolean): SettingsCommand
 
 }
 
