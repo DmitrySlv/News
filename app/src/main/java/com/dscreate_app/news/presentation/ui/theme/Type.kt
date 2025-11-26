@@ -1,4 +1,4 @@
-package com.dscreate_app.news.ui.theme
+package com.dscreate_app.news.presentation.ui.theme
 
 import androidx.compose.material3.Typography
 import androidx.compose.ui.text.TextStyle

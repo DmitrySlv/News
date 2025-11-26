@@ -1,0 +1,28 @@
+package com.dscreate_app.news.presentation
+
+import android.os.Bundle
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
+import com.dscreate_app.news.domain.repository.INewsRepository
+import com.dscreate_app.news.presentation.navigation.NavGraph
+import com.dscreate_app.news.presentation.ui.theme.NewsTheme
+import dagger.hilt.android.AndroidEntryPoint
+import javax.inject.Inject
+
+@AndroidEntryPoint
+class MainActivity : ComponentActivity() {
+
+    @Inject
+    lateinit var repository: INewsRepository
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
+        setContent {
+            NewsTheme {
+                NavGraph()
+            }
+        }
+    }
+}
